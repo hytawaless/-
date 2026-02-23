@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>新人试图做饼干点点乐</title>
+    <style>
+        /* 基础样式 - 纯黑色主题 */
+        body {
+            background-color: black;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        
+        /* 游戏容器 */
+        .game {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        /* 标题 */
+        h1 {
+            text-align: center;
+            color: #4CAF50;
+        }
+        
+        /* 资源显示 */
+        .resource {
+            background-color: #111;
+            border: 1px solid #333;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        
+        .big-number {
+            font-size: 40px;
+            color: #4CAF50;
+            margin: 10px 0;
+        }
+        
+        /* 主按钮 */
+        .main-button {
+            background-color: #222;
+            color: white;
+            border: 1px solid #444;
+            padding: 15px 30px;
+            font-size: 18px;
+            width: 100%;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        
+        .main-button:hover {
+            background-color: #333;
+        }
+        
+        /* 升级区域 */
+        .upgrades {
+            background-color: #111;
+            border: 1px solid #333;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        
+        .upgrade-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        /* 单个升级项 */
+        .upgrade-item {
+            background-color: #222;
+            border: 1px solid #444;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        
+        .upgrade-name {
+            font-weight: bold;
+        }
+        
+        .upgrade-cost {
+            color: #FF9800;
+        }
+        
+        .upgrade-desc {
+            color: #aaa;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        
+        /* 购买按钮 */
+        .buy-button {
+            background-color: #333;
+            color: white;
+            border: 1px solid #555;
+            padding: 8px 15px;
+            width: 100%;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        
+        .buy-button:hover:not(:disabled) {
+            background-color: #444;
+        }
+        
+        .buy-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        /* 统计信息 */
+        .stats {
+            background-color: #111;
+            border: 1px solid #333;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+        
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        /* 教程部分 */
+        .tutorial {
+            background-color: #111;
+            border: 1px solid #333;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            font-size: 14px;
+            color: #aaa;
+        }
+        
+        .tutorial h3 {
+            color: white;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="game">
+        <h1>简易增量游戏</h1>
+        
+        <!-- 资源显示区域 -->
+        <div class="resource">
+            <div>饼干</div>
+            <div class="big-number" id="resources">0</div>
+            <button class="main-button" id="clickButton">点击获取饼干</button>
+            <div style="margin-top: 10px;">每次点击获得: <span id="clickPower">1</span> 资源</div>
+        </div>
+        
+        <!-- 升级区域 -->
+        <div class="upgrades">
+            <div class="upgrade-title">升级</div>
+            
+            <!-- 第一个升级 -->
+            <div class="upgrade-item">
+                <div class="upgrade-name">点击力量</div>
+                <div class="upgrade-cost">价格: <span id="upgrade1Cost">10</span></div>
+                <div class="upgrade-desc">购买后每次点击多获得1点资源</div>
+                <div>已拥有: <span id="upgrade1Count">0</span></div>
+                <button class="buy-button" id="upgrade1Button">购买</button>
+            </div>
+            
+            <!-- 第二个升级（示例，你可以添加更多） -->
+            <div class="upgrade-item">
+                <div class="upgrade-name">鼠标</div>
+                <div class="upgrade-cost">价格: <span id="upgrade2Cost">50</span></div>
+                <div class="upgrade-desc">每秒自动获得1点资源</div>
+                <div>已拥有: <span id="upgrade2Count">0</span></div>
+                <button class="buy-button" id="upgrade2Button">购买</button>
+            </div>
+            
+                <div class="upgrade-item">
+                <div class="upgrade-name">饼干生产机</div>
+                <div class="upgrade-cost">价格: <span id="upgrade3Cost">1145</span></div>
+                <div class="upgrade-desc">awa</div>
+                <div>已拥有: <span id="upgrade3Count">0</span></div>
+                <button class="buy-button" id="upgrade3Button">购买</button>
+            </div>
+            <div class="upgrade-item">
+                <div class="upgrade-name">初级饼干工厂</div>
+                <div class="upgrade-cost">价格: <span id="upgrade4Cost">59049</span></div>
+                <div class="upgrade-desc">你更逆天</div>
+                <div>已拥有: <span id="upgrade4Count">0</span></div>
+                <button class="buy-button" id="upgrade4Button">购买</button>
+            </div>
+        </div>
+        
+        <!-- 统计信息 -->
+        <div class="stats">
+            <div class="stat-row">
+                <span>总点击次数:</span>
+                <span id="totalClicks">0</span>
+            </div>
+            <div class="stat-row">
+                <span>每秒获取:</span>
+                <span id="perSecond">0</span>
+            </div>
+        </div>
+        
+        <!-- 新手教程 -->
+        <div class="tutorial">
+            <h3>如何制作自己的增量游戏(赠送品)</h3>
+            <p>1. 要添加新升级，复制一个.upgrade-item的HTML代码，改一下id和文字</p>
+            <p>2. 在JavaScript的upgrades数组中添加新的升级对象</p>
+            <p>3. 在buyUpgrade函数中添加新升级的效果</p>
+            <p>4. 保存文件，在浏览器中打开HTML文件查看效果</p>
+            <p>提示：按F12打开开发者工具，在控制台查看游戏数据变化</p>
+        </div>
+    </div>
+
+    <script>
+        // ========== 游戏数据 ==========
+        // 这是存储游戏数据的地方
+        let gameData = {
+            resources: 0,          // 当前资源数量
+            clickPower: 1,         // 每次点击获得多少资源
+            totalClicks: 0,        // 总点击次数
+            perSecond: 0           // 每秒自动获得多少资源
+        };
+        
+        // 升级数据
+        let upgrades = [
+            {
+                id: 1,                     // 升级ID
+                name: "点击力量",         // 升级名称
+                baseCost: 10,              // 基础价格
+                cost: 10,                  // 当前价格
+                owned: 0,                  // 已拥有数量
+                effect: "clickPower",      // 效果类型
+                effectValue: 1             // 效果数值
+            },
+            {
+                id: 2,
+                name: "鼠标",
+                baseCost: 50,
+                cost: 50,
+                owned: 0,
+                effect: "perSecond",       // 每秒自动获得资源
+                effectValue: 1
+            },
+            {
+                id: 3,
+                name: "饼干机器",
+                baseCost: 1145,
+                cost: 1145,
+                owned: 0,
+                effect: "perSecond",
+                effectValue: 10
+            },
+            {
+                id: 4,
+                name: "饼干工厂",
+                baseCost: 59049,
+                cost: 59049,
+                owned: 0,
+                effect: "perSecond",
+                effectValue: 268
+            }
+        ];
+        
+        // ========== 获取HTML元素 ==========
+        // 这些变量对应HTML中的元素
+        const resourcesElement = document.getElementById("resources");
+        const clickButton = document.getElementById("clickButton");
+        const clickPowerElement = document.getElementById("clickPower");
+        const totalClicksElement = document.getElementById("totalClicks");
+        const perSecondElement = document.getElementById("perSecond");
+        
+        // ========== 更新显示 ==========
+        // 这个函数负责更新屏幕上显示的数字
+        function updateDisplay() {
+            // 更新资源显示
+            resourcesElement.textContent = gameData.resources;
+            clickPowerElement.textContent = gameData.clickPower;
+            totalClicksElement.textContent = gameData.totalClicks;
+            perSecondElement.textContent = gameData.perSecond + "/秒";
+            
+            // 更新每个升级的显示
+            for (let upgrade of upgrades) {
+                // 更新升级价格显示
+                document.getElementById("upgrade" + upgrade.id + "Cost").textContent = upgrade.cost;
+                // 更新拥有数量显示
+                document.getElementById("upgrade" + upgrade.id + "Count").textContent = upgrade.owned;
+                
+                // 获取购买按钮
+                const button = document.getElementById("upgrade" + upgrade.id + "Button");
+                
+                // 如果资源不够，禁用按钮
+                if (gameData.resources < upgrade.cost) {
+                    button.disabled = true;
+                } else {
+                    button.disabled = false;
+                }
+            }
+        }
+        
+        // ========== 点击资源按钮 ==========
+        function clickResource() {
+            // 增加资源
+            gameData.resources += gameData.clickPower;
+            // 增加点击次数
+            gameData.totalClicks += 1;
+            // 更新显示
+            updateDisplay();
+        }
+        
+        // ========== 购买升级 ==========
+        function buyUpgrade(upgradeId) {
+            // 找到要购买的升级
+            // upgradeId是1或2，对应upgrades数组中的升级
+            const upgradeIndex = upgradeId - 1;
+            const upgrade = upgrades[upgradeIndex];
+            
+            // 检查是否有足够资源
+            if (gameData.resources >= upgrade.cost) {
+                // 扣除资源
+                gameData.resources -= upgrade.cost;
+                
+                // 应用升级效果
+                if (upgrade.effect === "clickPower") {
+                    // 如果是点击增强，增加每次点击获得的资源
+                    gameData.clickPower += upgrade.effectValue;
+                } else if (upgrade.effect === "perSecond") {
+                    // 如果是自动点击器，增加每秒获得的资源
+                    gameData.perSecond += upgrade.effectValue;
+                }
+                
+                // 增加拥有数量
+                upgrade.owned += 1;
+                // 涨价（每次购买后价格增加50%）
+                upgrade.cost = Math.floor(upgrade.cost * 1.5);
+                
+                // 更新显示
+                updateDisplay();
+            }
+        }
+        
+        // ========== 自动收入 ==========
+        // 这个函数每秒执行一次，自动增加资源
+        function autoIncome() {
+            // 如果有自动收入
+            if (gameData.perSecond > 0) {
+                // 每秒增加资源
+                gameData.resources += gameData.perSecond;
+                updateDisplay();
+            }
+            
+            // 每秒调用自己一次
+            setTimeout(autoIncome, 1000);
+        }
+        
+        // ========== 初始化游戏 ==========
+        function initGame() {
+            // 1. 设置点击按钮的功能
+            clickButton.addEventListener("click", clickResource);
+            
+            // 2. 设置升级按钮的功能
+            for (let upgrade of upgrades) {
+                const button = document.getElementById("upgrade" + upgrade.id + "Button");
+                // 使用IIFE（立即调用函数表达式）来保存当前的upgrade.id
+                (function(id) {
+                    button.addEventListener("click", function() {
+                        buyUpgrade(id);
+                    });
+                })(upgrade.id);
+            }
+            
+            // 3. 启动自动收入
+            autoIncome();
+            
+            // 4. 初始更新显示
+            updateDisplay();
+            
+            console.log("游戏启动成功！");
+            console.log("游戏数据:", gameData);
+            console.log("升级数据:", upgrades);
+        }
+        
+        // ========== 保存游戏 ==========
+        function saveGame() {
+            // 把游戏数据保存到浏览器的本地存储
+            const saveData = {
+                gameData: gameData,
+                upgrades: upgrades
+            };
+            localStorage.setItem("atherneal", JSON.stringify(saveData));
+        }
+        
+        // ========== 加载游戏 ==========
+        function loadGame() {
+            // 从浏览器的本地存储加载游戏数据
+            const saved = localStorage.getItem("atherneal");
+            if (saved) {
+                try {
+                    const saveData = JSON.parse(saved);
+                    gameData = saveData.gameData;
+                    upgrades = saveData.upgrades;
+                    console.log("游戏加载成功！");
+                } catch (e) {
+                    console.log("加载失败，开始新游戏");
+                }
+            }
+        }
+        
+        // ========== 页面加载时运行 ==========
+        window.onload = function() {
+            // 先尝试加载之前保存的游戏
+            loadGame();
+            
+            // 初始化游戏
+            initGame();
+            
+            // 每30秒自动保存一次
+            setInterval(saveGame, 30000);
+            
+            // 页面关闭前保存
+            window.addEventListener("beforeunload", saveGame);
+        };
+        
+        // ========== 键盘快捷键 ==========
+        document.addEventListener("keydown", function(event) {
+            // 按空格键点击
+            if (event.code === "Space") {
+                event.preventDefault(); // 防止空格键滚动页面
+                clickResource();
+            }
+            
+            // 按1键购买第一个升级
+            if (event.code === "Digit1") {
+                const button = document.getElementById("upgrade1Button");
+                if (!button.disabled) {
+                    buyUpgrade(1);
+                }
+            }
+            
+            // 按2键购买第二个升级
+            if (event.code === "Digit2") {
+                const button = document.getElementById("upgrade2Button");
+                if (!button.disabled) {
+                    buyUpgrade(2);
+                }
+            }
+            
+            // 按S键手动保存
+            if (event.code === "KeyS" && event.ctrlKey) {
+                event.preventDefault();
+                saveGame();
+                alert("游戏已保存！");
+            }
+            
+            // 按R键重置游戏（需要按Ctrl+R）
+            if (event.code === "KeyR" && event.ctrlKey) {
+                event.preventDefault();
+                if (confirm("确定要重置游戏吗？所有进度都会丢失！")) {
+                    localStorage.removeItem("myIncrementalGame");
+                    location.reload(); // 重新加载页面
+                }
+            }
+        });
+    </script>
+</body>
+</html>
